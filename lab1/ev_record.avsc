@@ -1,0 +1,9 @@
+{"type":"record","name":"EvRecord","namespace":"energy.ev","fields":[
+{"name":"device_id","type":"string"},{"name":"timestamp","type":"string"},
+{"name":"power_output","type":"double"},{"name":"efficiency","type":"double"},
+{"name":"temperature","type":"double"},{"name":"voltage","type":"double"},
+{"name":"current","type":"double"},{"name":"status","type":"string"},
+{"name":"city","type":"string"},
+{"name":"location","type":{"type":"record","name":"Location","fields":[{"name":"lat","type":"double"},{"name":"lon","type":"double"}]}},
+{"name":"maintenance_hours","type":"int"},{"name":"charging_power","type":"double"},
+{"name":"session_duration","type":"double"},{"name":"connector_type","type":"string"}]}

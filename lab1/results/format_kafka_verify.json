@@ -1,0 +1,14 @@
+{
+  "json": {
+    "count": 2400,
+    "multiset_equal": true
+  },
+  "avro": {
+    "count": 2400,
+    "multiset_equal": true
+  },
+  "protobuf": {
+    "count": 2400,
+    "multiset_equal": true
+  }
+}

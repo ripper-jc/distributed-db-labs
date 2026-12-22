@@ -1,0 +1,99 @@
+{
+  "note": "Synthetic local replay; Kafka timestamp to consumer processing, not mobile or real-user latency.",
+  "records": 800,
+  "devices": 200,
+  "latest_status_counts": {
+    "available": 48,
+    "maintenance": 51,
+    "charging": 58,
+    "occupied": 43
+  },
+  "by_city": {
+    "Kyiv": {
+      "available": 6,
+      "charging": 6,
+      "occupied": 5,
+      "maintenance": 3
+    },
+    "Odesa": {
+      "maintenance": 9,
+      "available": 5,
+      "occupied": 4,
+      "charging": 2
+    },
+    "Kharkiv": {
+      "maintenance": 4,
+      "charging": 9,
+      "occupied": 4,
+      "available": 3
+    },
+    "Dnipro": {
+      "charging": 4,
+      "available": 5,
+      "maintenance": 6,
+      "occupied": 5
+    },
+    "Zaporizhzhia": {
+      "maintenance": 4,
+      "available": 4,
+      "charging": 8,
+      "occupied": 4
+    },
+    "Lviv": {
+      "maintenance": 5,
+      "charging": 4,
+      "available": 3,
+      "occupied": 8
+    },
+    "Vinnytsia": {
+      "maintenance": 7,
+      "charging": 5,
+      "occupied": 2,
+      "available": 6
+    },
+    "Poltava": {
+      "charging": 6,
+      "occupied": 5,
+      "available": 5,
+      "maintenance": 4
+    },
+    "Mykolaiv": {
+      "maintenance": 4,
+      "available": 5,
+      "charging": 8,
+      "occupied": 3
+    },
+    "Chernihiv": {
+      "maintenance": 5,
+      "occupied": 3,
+      "charging": 6,
+      "available": 6
+    }
+  },
+  "by_connector": {
+    "Type2": {
+      "available": 18,
+      "charging": 21,
+      "maintenance": 16,
+      "occupied": 12
+    },
+    "CHAdeMO": {
+      "maintenance": 17,
+      "charging": 16,
+      "occupied": 16,
+      "available": 17
+    },
+    "CCS": {
+      "maintenance": 18,
+      "charging": 21,
+      "available": 13,
+      "occupied": 15
+    }
+  },
+  "delivery_lag_ms": {
+    "p50": 1.428,
+    "p95": 1.913,
+    "p99": 3.453,
+    "max": 14.368
+  }
+}

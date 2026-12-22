@@ -1,0 +1,4 @@
+Validated: 800 records, 200 devices
+Statuses: {'charging': 210, 'occupied': 212, 'available': 206, 'maintenance': 172}
+Connectors: {'Type2': 268, 'CCS': 268, 'CHAdeMO': 264}
+Mean bytes per JSON line: 337.23

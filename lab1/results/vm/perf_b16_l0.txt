@@ -1,0 +1,2 @@
+$ kafka-producer-perf-test.sh --topic ev-perf-batch --num-records 200000 --payload-file data/ev_records.jsonl --throughput -1 --producer-props bootstrap.servers=127.0.0.1:9092 acks=all batch.size=16384 linger.ms=0 compression.type=none
+200000 records sent, 157480.314961 records/sec (50.50 MB/sec), 407.72 ms avg latency, 627.00 ms max latency, 401 ms 50th, 606 ms 95th, 621 ms 99th, 624 ms 99.9th.

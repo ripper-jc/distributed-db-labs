@@ -1,0 +1,10 @@
+syntax = "proto3";
+package energy.ev;
+message Location { double lat = 1; double lon = 2; }
+message EvRecord {
+  string device_id = 1; string timestamp = 2;
+  double power_output = 3; double efficiency = 4; double temperature = 5;
+  double voltage = 6; double current = 7; string status = 8;
+  string city = 9; Location location = 10; int32 maintenance_hours = 11;
+  double charging_power = 12; double session_duration = 13; string connector_type = 14;
+}

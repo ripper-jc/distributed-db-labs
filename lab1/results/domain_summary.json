@@ -1,0 +1,29 @@
+{
+  "note": "Synthetic observations, not unique sessions or measured user experience.",
+  "observations": 800,
+  "devices": 200,
+  "timestamps": 4,
+  "status_counts": {
+    "charging": 210,
+    "occupied": 212,
+    "available": 206,
+    "maintenance": 172
+  },
+  "available_observation_percent": 25.75,
+  "charging_mean_power_kw": 180.84,
+  "charging_mean_session_duration_min": 100.84,
+  "by_connector": {
+    "CCS": {
+      "charging_observations": 75,
+      "mean_power_kw": 162.61
+    },
+    "CHAdeMO": {
+      "charging_observations": 71,
+      "mean_power_kw": 198.65
+    },
+    "Type2": {
+      "charging_observations": 64,
+      "mean_power_kw": 182.45
+    }
+  }
+}
