@@ -1,0 +1,58 @@
+[
+  {
+    "partition": 2,
+    "offset": 0,
+    "key": "S001",
+    "value": {
+      "event_id": "ef0c15fb0b7c440c82ec2fbc38a63de9-S001-2",
+      "session_id": "ef0c15fb0b7c440c82ec2fbc38a63de9-S001",
+      "station_id": "S001",
+      "event_type": "ENERGY_DELIVERED",
+      "timestamp_ms": 1797538962886,
+      "power_delivered": 50.0,
+      "voltage": 400.0,
+      "current": 125.0,
+      "soc_start": 20.0,
+      "soc_current": 22.0,
+      "temperature": 65.0,
+      "energy_delivered": 0.1388888888888889,
+      "energy_delta_kwh": 0.06944444444444445,
+      "cost_accumulated": 0.05555555555555556,
+      "cost_delta": 0.02777777777777778,
+      "payment_amount": 0.0,
+      "station": {
+        "station_id": "S001",
+        "kind": "DC",
+        "region": "R1"
+      }
+    }
+  },
+  {
+    "partition": 2,
+    "offset": 2,
+    "key": "S001",
+    "value": {
+      "event_id": "47639786d128496fb290151c2592fd23-S001-2",
+      "session_id": "47639786d128496fb290151c2592fd23-S001",
+      "station_id": "S001",
+      "event_type": "ENERGY_DELIVERED",
+      "timestamp_ms": 1797539543806,
+      "power_delivered": 50.0,
+      "voltage": 400.0,
+      "current": 125.0,
+      "soc_start": 20.0,
+      "soc_current": 22.0,
+      "temperature": 65.0,
+      "energy_delivered": 0.1388888888888889,
+      "energy_delta_kwh": 0.06944444444444445,
+      "cost_accumulated": 0.05555555555555556,
+      "cost_delta": 0.02777777777777778,
+      "payment_amount": 0.0,
+      "station": {
+        "station_id": "S001",
+        "kind": "DC",
+        "region": "R1"
+      }
+    }
+  }
+]

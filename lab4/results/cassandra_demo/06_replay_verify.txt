@@ -1,0 +1,6 @@
+$ python3 lab4/replay.py --source cassandra verify
+Event Store (cassandra): 720 подій, 120 сесій, 60 станцій; типи: ENERGY_DELIVERED=360, PAYMENT_PROCESSED=120, SESSION_ENDED=120, SESSION_STARTED=120
+Replay станцій: 60/60 збігаються з поточним станом (active_sessions, energy_kwh, revenue, timestamp)
+Рахунки сесій: 120; оплата = нарахуванню: 120/120; energy_delivered = Σ приростів: 120/120
+Разом по мережі: енергія 14.2500 кВт·год, нараховано 5.7000 у.о.
+РЕЗУЛЬТАТ: passed

@@ -1,0 +1,1 @@
+$ /sessions/rcw-014cgwkqpjzpnsf89egwgamk/cass/bin/cqlsh 127.0.0.1 9042 -f lab4/schema.cql

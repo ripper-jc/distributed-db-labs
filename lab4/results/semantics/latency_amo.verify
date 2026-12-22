@@ -1,0 +1,1 @@
+{"topic":"lat-amo-out","expected":20000,"received":20000,"unique":20000,"duplicates":0,"missing":0,"lat_p50_ms":11,"lat_p95_ms":302,"lat_p99_ms":356}

@@ -1,0 +1,7 @@
+Dashboard: http://127.0.0.1:8088
+127.0.0.1 - - [18/Dec/2026 20:23:54] "GET /api/station?id=S001 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 20:23:54] "GET /api/events?id=ef0c15fb0b7c440c82ec2fbc38a63de9-S001 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 20:23:54] "GET /api/station?id=NOPE HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 20:23:54] "GET /api/station HTTP/1.1" 400 -
+127.0.0.1 - - [18/Dec/2026 20:23:54] "GET /api/x HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 20:23:54] "GET / HTTP/1.1" 200 -

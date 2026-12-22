@@ -1,0 +1,1 @@
+{"topic":"lat-eos-out","expected":20000,"received":20000,"unique":20000,"duplicates":0,"missing":0,"lat_p50_ms":95,"lat_p95_ms":425,"lat_p99_ms":472}

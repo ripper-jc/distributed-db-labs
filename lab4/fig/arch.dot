@@ -1,0 +1,19 @@
+digraph A {
+  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.25, ranksep=0.45];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f4f4f4"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#555555"];
+  prod [label="produce.py\nтранзакційний producer\n300 станцій, 60 сесій/хвиля\nSESSION_STARTED, ENERGY_DELIVERED,\nSESSION_ENDED, PAYMENT_PROCESSED", fillcolor="#fdf1e3"];
+  st [label="lab4-stations-v1\n(KTable метаданих)", shape=cylinder, fillcolor="#eef5f8"];
+  ev [label="lab4-events-v1\n(4 партиції, key=station_id)", shape=cylinder, fillcolor="#eef5f8"];
+  subgraph cluster_s { label="ChargingStreams (Kafka Streams, exactly_once_v2)"; fontname="DejaVu Sans"; fontsize=10; style="rounded"; color="#2a6fdb";
+    j [label="KStream–KTable\nleftJoin (збагачення)"]; an [label="filter: правило\nаномалії"]; ag [label="aggregate → KTable\nстан станції\n(RocksDB + changelog)"]; win [label="Tumbling 5 хв\ngrace 10 с\nвіконні агрегати"]; }
+  au [label="lab4-audit-v1", shape=cylinder, fillcolor="#eef5f8"]; ano [label="lab4-anomalies-v1", shape=cylinder, fillcolor="#f8dcdc"];
+  ut [label="lab4-utilization-v1", shape=cylinder, fillcolor="#eef5f8"]; wn [label="lab4-windows-v1", shape=cylinder, fillcolor="#eef5f8"];
+  sink [label="cassandra_sink.py\nread_committed,\nручний commit після запису", fillcolor="#fdf1e3"];
+  subgraph cluster_c { label="Cassandra lab4_charging"; fontname="DejaVu Sans"; fontsize=10; style="rounded"; color="#2e9e5b";
+    el [label="charging_event_log\n(Event Store, append-only)", fillcolor="#e7f5ec"]; us [label="station_utilization_state", fillcolor="#e7f5ec"]; wm [label="station_window_metrics", fillcolor="#e7f5ec"]; }
+  rp [label="replay.py\nвідтворення стану,\nрахунок сесії, стан на момент T", fillcolor="#fff6d6"];
+  db [label="dashboard.py + HTML\nHTTP API billing-запитів", fillcolor="#fff6d6"];
+  prod -> ev; prod -> st; ev -> j; st -> j; j -> au; j -> an -> ano; j -> ag -> ut; j -> win -> wn;
+  au -> sink; ut -> sink; wn -> sink; sink -> el; sink -> us; sink -> wm; el -> rp; us -> rp [style=dashed,label="звірка"]; el -> db; us -> db; wm -> db;
+}

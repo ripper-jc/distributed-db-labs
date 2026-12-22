@@ -1,0 +1,12 @@
+$ /sessions/rcw-014cgwkqpjzpnsf89egwgamk/cass/bin/cqlsh 127.0.0.1 9042 -e SELECT timestamp_ms, event_type, station_id FROM lab4_charging.charging_event_log WHERE session_id='ef0c15fb0b7c440c82ec2fbc38a63de9-S001';
+
+ timestamp_ms  | event_type        | station_id
+---------------+-------------------+------------
+ 1797538952847 |   SESSION_STARTED |       S001
+ 1797538957860 |  ENERGY_DELIVERED |       S001
+ 1797538962886 |  ENERGY_DELIVERED |       S001
+ 1797538967908 |  ENERGY_DELIVERED |       S001
+ 1797538967918 |     SESSION_ENDED |       S001
+ 1797538967926 | PAYMENT_PROCESSED |       S001
+
+(6 rows)

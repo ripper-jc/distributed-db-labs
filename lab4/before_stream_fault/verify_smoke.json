@@ -1,0 +1,9 @@
+{
+  "ledger": "lab4/ledger-ef0c15fb0b7c440c82ec2fbc38a63de9.jsonl",
+  "events": 360,
+  "audit": 360,
+  "anomalies": 1,
+  "stations": 60,
+  "station_windows": 60,
+  "result": "passed"
+}

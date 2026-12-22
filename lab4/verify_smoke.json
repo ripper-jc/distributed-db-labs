@@ -1,0 +1,9 @@
+{
+  "ledger": "lab4/combined_ledger.jsonl",
+  "events": 720,
+  "audit": 720,
+  "anomalies": 2,
+  "stations": 60,
+  "station_windows": 120,
+  "result": "passed"
+}

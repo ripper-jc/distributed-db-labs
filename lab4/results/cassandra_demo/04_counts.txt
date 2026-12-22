@@ -1,0 +1,31 @@
+$ /sessions/rcw-014cgwkqpjzpnsf89egwgamk/cass/bin/cqlsh 127.0.0.1 9042 -e SELECT COUNT(*) FROM lab4_charging.charging_event_log; SELECT COUNT(*) FROM lab4_charging.station_utilization_state; SELECT COUNT(*) FROM lab4_charging.station_window_metrics;
+
+ count
+-------
+   720
+
+(1 rows)
+
+Warnings :
+Aggregation query used without partition key
+
+
+ count
+-------
+    60
+
+(1 rows)
+
+Warnings :
+Aggregation query used without partition key
+
+
+ count
+-------
+   120
+
+(1 rows)
+
+Warnings :
+Aggregation query used without partition key
+

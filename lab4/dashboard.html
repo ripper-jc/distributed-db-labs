@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charging stream dashboard</title>
+<style>
+body{font:15px system-ui,sans-serif;background:#f2f5f8;color:#17283b;margin:0} main{max-width:1100px;margin:auto;padding:28px} h1{margin:0} p{color:#52657a} section{background:white;border:1px solid #dce4ec;border-radius:12px;padding:20px;margin:16px 0;overflow:auto} label{font-weight:600} input{padding:9px;border:1px solid #aebdcb;border-radius:6px;min-width:230px} button{padding:9px 14px;background:#146a89;color:white;border:0;border-radius:6px;cursor:pointer} .cards{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px} .card{background:#eef5f8;border-radius:8px;padding:14px;min-width:150px} .card strong{font-size:22px;display:block} table{border-collapse:collapse;width:100%;margin-top:12px} th,td{padding:8px;border-bottom:1px solid #e3ebf1;text-align:left} th{color:#52657a;font-size:12px;text-transform:uppercase} #status{color:#9b4928}
+</style></head><body><main>
+<h1>Charging stream</h1><p>Local Cassandra view · station refresh every 5 seconds</p>
+<section><form id="stationForm"><label>Station ID <input id="station" value="S001" required></label> <button>Load station</button></form>
+<p id="status"></p><div class="cards"><div class="card">Active sessions<strong id="active">—</strong></div><div class="card">Cumulative energy, kWh<strong id="energy">—</strong></div><div class="card">Cumulative revenue<strong id="revenue">—</strong></div></div><p id="updated"></p>
+<h2>Five-minute windows</h2><p>Observed sessions are distinct sessions seen in the window, not active sessions at its boundary. Latest 100 windows.</p>
+<table><thead><tr><th>Start</th><th>End</th><th>Observed</th><th>kWh</th><th>Revenue</th></tr></thead><tbody id="windows"></tbody></table></section>
+<section><h2>Billing audit trail</h2><form id="eventForm"><label>Session ID <input id="session" required></label> <button>Load events</button></form><p>Up to 500 events, ordered by event timestamp.</p><p id="eventStatus"></p>
+<table><thead><tr><th>Time</th><th>Type</th><th>Event ID</th><th>Energy delivered</th><th>Cost accumulated</th></tr></thead><tbody id="events"></tbody></table></section>
+<script>
+const byId = id => document.getElementById(id);
+const time = ms => ms == null ? "—" : new Date(ms).toLocaleString();
+const show = value => value == null ? "—" : typeof value === "number" ? String(Number(value.toFixed(6))) : String(value);
+function rows(id, values) {
+  const body = byId(id); body.replaceChildren();
+  for (const valuesOfRow of values) {
+    const tr = document.createElement("tr");
+    for (const value of valuesOfRow) { const td = document.createElement("td"); td.textContent = show(value); tr.appendChild(td); }
+    body.appendChild(tr);
+  }
+}
+async function get(path, id) {
+  const response = await fetch(path + "?id=" + encodeURIComponent(id), {cache:"no-store"});
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  return response.json();
+}
+async function loadStation() {
+  try {
+    const data = await get("/api/station", byId("station").value.trim());
+    const s = data.state;
+    byId("status").textContent = s ? "" : "Station not found";
+    byId("active").textContent = show(s?.active_sessions);
+    byId("energy").textContent = show(s?.energy_kwh);
+    byId("revenue").textContent = show(s?.revenue);
+    byId("updated").textContent = s ? "Last event: " + time(s.timestamp_ms) : "";
+    rows("windows", data.windows.map(w => [time(w.window_start_ms), time(w.window_end_ms), w.observed_sessions, w.energy_kwh, w.revenue]));
+  } catch (e) { byId("status").textContent = "Station query failed: " + e.message; for (const id of ["active", "energy", "revenue"]) byId(id).textContent = "—"; byId("updated").textContent = ""; rows("windows", []); }
+}
+async function loadEvents() {
+  try {
+    const data = await get("/api/events", byId("session").value.trim());
+    rows("events", data.events.map(e => [time(e.timestamp_ms), e.event_type, e.event_id, e.energy_delivered, e.cost_accumulated]));
+    byId("eventStatus").textContent = data.events.length + " events";
+  } catch (e) { byId("eventStatus").textContent = "Event query failed: " + e.message; rows("events", []); }
+}
+byId("stationForm").addEventListener("submit", e => { e.preventDefault(); loadStation(); });
+byId("eventForm").addEventListener("submit", e => { e.preventDefault(); loadEvents(); });
+loadStation(); setInterval(loadStation, 5000);
+</script></main></body></html>

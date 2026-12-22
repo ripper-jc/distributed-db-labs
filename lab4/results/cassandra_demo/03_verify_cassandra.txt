@@ -1,0 +1,2 @@
+$ python3 lab4/verify_cassandra.py
+{'events': 720, 'states': 60, 'station_windows': 120, 'result': 'passed'}

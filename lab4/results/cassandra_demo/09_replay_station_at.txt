@@ -1,0 +1,5 @@
+$ python3 lab4/replay.py --source cassandra station S001 --at 2026-12-17T20:25:00Z
+Event Store (cassandra): 720 подій, 120 сесій, 60 станцій; типи: ENERGY_DELIVERED=360, PAYMENT_PROCESSED=120, SESSION_ENDED=120, SESSION_STARTED=120
+Станція S001: 12 подій від 2026-12-17 20:22:32.847 UTC до 2026-12-17 20:32:28.863 UTC
+момент                       подій активні сесії  енергія, кВт·год  виторг, у.о.
+2026-12-17 20:25:00.000 UTC      6             0          0.208333      0.083333

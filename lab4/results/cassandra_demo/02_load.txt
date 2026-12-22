@@ -1,0 +1,2 @@
+$ python3 lab4/load_snapshots.py
+{"loaded_records": {"audit": 720, "utilization": 720, "windows": 720}}
