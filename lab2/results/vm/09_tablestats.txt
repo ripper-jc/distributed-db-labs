@@ -1,0 +1,73 @@
+$ nodetool tablestats ev_lab2
+		Table: daily_station_summary
+		SSTable count: 1
+		Old SSTable count: 0
+		Space used (live): 13612
+		Number of partitions (estimate): 201
+		Local read latency: 0.072 ms
+		Local write count: 201
+		Compacted partition maximum bytes: 72
+		Compacted partition mean bytes: 61
+		Table: experiment_100
+		SSTable count: 0
+		Old SSTable count: 0
+		Space used (live): 0
+		Number of partitions (estimate): 0
+		Local read latency: NaN ms
+		Local write count: 0
+		Compacted partition maximum bytes: 0
+		Compacted partition mean bytes: 0
+		Table: experiment_1000
+		SSTable count: 0
+		Old SSTable count: 0
+		Space used (live): 0
+		Number of partitions (estimate): 0
+		Local read latency: NaN ms
+		Local write count: 0
+		Compacted partition maximum bytes: 0
+		Compacted partition mean bytes: 0
+		Table: experiment_10000
+		SSTable count: 0
+		Old SSTable count: 0
+		Space used (live): 0
+		Number of partitions (estimate): 0
+		Local read latency: NaN ms
+		Local write count: 0
+		Compacted partition maximum bytes: 0
+		Compacted partition mean bytes: 0
+		Table: network_hourly_load
+		SSTable count: 1
+		Old SSTable count: 0
+		Space used (live): 5714
+		Number of partitions (estimate): 2
+		Local read latency: 0.079 ms
+		Local write count: 25
+		Compacted partition maximum bytes: 924
+		Compacted partition mean bytes: 492
+		Table: ports_by_station
+		SSTable count: 1
+		Old SSTable count: 0
+		Space used (live): 21001
+		Number of partitions (estimate): 201
+		Local read latency: 0.141 ms
+		Local write count: 802
+		Compacted partition maximum bytes: 258
+		Compacted partition mean bytes: 258
+		Table: sessions_by_station_day
+		SSTable count: 1
+		Old SSTable count: 0
+		Space used (live): 153225
+		Number of partitions (estimate): 201
+		Local read latency: 0.239 ms
+		Local write count: 3201
+		Compacted partition maximum bytes: 1331
+		Compacted partition mean bytes: 1325
+		Table: sessions_by_user_day
+		SSTable count: 1
+		Old SSTable count: 0
+		Space used (live): 175601
+		Number of partitions (estimate): 962
+		Local read latency: 0.086 ms
+		Local write count: 3201
+		Compacted partition maximum bytes: 642
+		Compacted partition mean bytes: 270

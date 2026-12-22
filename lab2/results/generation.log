@@ -1,0 +1,189 @@
+{
+  "day_utc": "2025-09-17",
+  "snapshot_utc": "2025-09-17T20:00:00Z",
+  "stations": 200,
+  "ports": 800,
+  "sessions": 3200,
+  "users_sessions": 3200,
+  "status_counts": {
+    "charging": 377,
+    "available": 423
+  },
+  "total_energy_kwh": 385728.51666666684,
+  "peak_hour_utc": 19,
+  "peak_avg_kw": 49093.66666666671,
+  "hourly": [
+    {
+      "hour": 0,
+      "energy_kwh": 32457.476666666666,
+      "avg_power_kw": 32457.476666666666,
+      "overlapping_sessions": 800
+    },
+    {
+      "hour": 1,
+      "energy_kwh": 46371.420000000035,
+      "avg_power_kw": 46371.420000000035,
+      "overlapping_sessions": 718
+    },
+    {
+      "hour": 2,
+      "energy_kwh": 16070.003333333336,
+      "avg_power_kw": 16070.003333333336,
+      "overlapping_sessions": 360
+    },
+    {
+      "hour": 3,
+      "energy_kwh": 724.5733333333333,
+      "avg_power_kw": 724.5733333333333,
+      "overlapping_sessions": 52
+    },
+    {
+      "hour": 4,
+      "energy_kwh": 0.0,
+      "avg_power_kw": 0.0,
+      "overlapping_sessions": 0
+    },
+    {
+      "hour": 5,
+      "energy_kwh": 0.0,
+      "avg_power_kw": 0.0,
+      "overlapping_sessions": 0
+    },
+    {
+      "hour": 6,
+      "energy_kwh": 33689.16666666665,
+      "avg_power_kw": 33689.16666666665,
+      "overlapping_sessions": 800
+    },
+    {
+      "hour": 7,
+      "energy_kwh": 44693.81000000005,
+      "avg_power_kw": 44693.81000000005,
+      "overlapping_sessions": 703
+    },
+    {
+      "hour": 8,
+      "energy_kwh": 15182.573333333332,
+      "avg_power_kw": 15182.573333333332,
+      "overlapping_sessions": 356
+    },
+    {
+      "hour": 9,
+      "energy_kwh": 814.0633333333336,
+      "avg_power_kw": 814.0633333333336,
+      "overlapping_sessions": 47
+    },
+    {
+      "hour": 10,
+      "energy_kwh": 0.0,
+      "avg_power_kw": 0.0,
+      "overlapping_sessions": 0
+    },
+    {
+      "hour": 11,
+      "energy_kwh": 0.0,
+      "avg_power_kw": 0.0,
+      "overlapping_sessions": 0
+    },
+    {
+      "hour": 12,
+      "energy_kwh": 31573.29,
+      "avg_power_kw": 31573.29,
+      "overlapping_sessions": 800
+    },
+    {
+      "hour": 13,
+      "energy_kwh": 45898.62666666671,
+      "avg_power_kw": 45898.62666666671,
+      "overlapping_sessions": 714
+    },
+    {
+      "hour": 14,
+      "energy_kwh": 14174.973333333342,
+      "avg_power_kw": 14174.973333333342,
+      "overlapping_sessions": 341
+    },
+    {
+      "hour": 15,
+      "energy_kwh": 621.0566666666668,
+      "avg_power_kw": 621.0566666666668,
+      "overlapping_sessions": 42
+    },
+    {
+      "hour": 16,
+      "energy_kwh": 0.0,
+      "avg_power_kw": 0.0,
+      "overlapping_sessions": 0
+    },
+    {
+      "hour": 17,
+      "energy_kwh": 0.0,
+      "avg_power_kw": 0.0,
+      "overlapping_sessions": 0
+    },
+    {
+      "hour": 18,
+      "energy_kwh": 33182.53666666666,
+      "avg_power_kw": 33182.53666666666,
+      "overlapping_sessions": 800
+    },
+    {
+      "hour": 19,
+      "energy_kwh": 49093.66666666671,
+      "avg_power_kw": 49093.66666666671,
+      "overlapping_sessions": 719
+    },
+    {
+      "hour": 20,
+      "energy_kwh": 20265.04666666666,
+      "avg_power_kw": 20265.04666666666,
+      "overlapping_sessions": 377
+    },
+    {
+      "hour": 21,
+      "energy_kwh": 916.2333333333336,
+      "avg_power_kw": 916.2333333333336,
+      "overlapping_sessions": 45
+    },
+    {
+      "hour": 22,
+      "energy_kwh": 0.0,
+      "avg_power_kw": 0.0,
+      "overlapping_sessions": 0
+    },
+    {
+      "hour": 23,
+      "energy_kwh": 0.0,
+      "avg_power_kw": 0.0,
+      "overlapping_sessions": 0
+    }
+  ],
+  "insert_timings": {
+    "ports_by_station": {
+      "rows": 800,
+      "seconds": 0.08621337499999981,
+      "rows_per_second": 9279.30266040509
+    },
+    "sessions_by_station_day": {
+      "rows": 3200,
+      "seconds": 0.33235779200000004,
+      "rows_per_second": 9628.178056977824
+    },
+    "sessions_by_user_day": {
+      "rows": 3200,
+      "seconds": 0.34448783299999985,
+      "rows_per_second": 9289.15245607528
+    },
+    "daily_station_summary": {
+      "rows": 200,
+      "seconds": 0.022921791999999996,
+      "rows_per_second": 8725.321301231597
+    },
+    "network_hourly_load": {
+      "rows": 24,
+      "seconds": 0.002427249999999992,
+      "rows_per_second": 9887.73303120819
+    }
+  },
+  "verification": "counts, IDs and energy sums verified from Cassandra"
+}

@@ -1,0 +1,15 @@
+$ cqlsh 127.0.0.1 9042 -f lab2/manual_seed.cql
+
+ station_id  | port_id | charging_power_kw | connector_type | elapsed_minutes | snapshot_at                     | status
+-------------+---------+-------------------+----------------+-----------------+---------------------------------+-----------
+ MANUAL_TEST |       1 |                50 |            CCS |              15 | 2025-09-16 12:15:00.000000+0000 |  charging
+ MANUAL_TEST |       2 |                 0 |          Type2 |               0 | 2025-09-16 12:15:00.000000+0000 | available
+ MANUAL_TEST |       3 |                 0 |        CHAdeMO |               0 | 2025-09-16 12:15:00.000000+0000 | available
+
+(3 rows)
+
+ station_id  | day        | started_at                      | session_id                           | connector_type | duration_minutes | energy_kwh | port_id | power_kw | user_id
+-------------+------------+---------------------------------+--------------------------------------+----------------+------------------+------------+---------+----------+-----------
+ MANUAL_TEST | 2025-09-16 | 2025-09-16 12:00:00.000000+0000 | 00000000-0000-4000-8000-000000000001 |            CCS |               30 |         25 |       1 |       50 | TEST_USER
+
+(1 rows)

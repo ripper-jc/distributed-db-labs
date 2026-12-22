@@ -1,0 +1,10 @@
+$ cqlsh 127.0.0.1 9042 -e DESCRIBE KEYSPACES; USE ev_lab2; DESCRIBE TABLES;
+
+ev_lab2  system_auth         system_schema  system_views         
+system   system_distributed  system_traces  system_virtual_schema
+
+
+daily_station_summary  experiment_10000     sessions_by_station_day
+experiment_100         network_hourly_load  sessions_by_user_day   
+experiment_1000        ports_by_station   
+

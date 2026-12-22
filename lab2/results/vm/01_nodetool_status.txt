@@ -1,0 +1,8 @@
+$ nodetool status
+Datacenter: datacenter1
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address    Load        Tokens  Owns (effective)  Host ID                               Rack 
+UN  127.0.0.1  104.36 KiB  16      100.0%            6e50ddbc-cd03-4eb5-957c-3240454cc8c3  rack1
+

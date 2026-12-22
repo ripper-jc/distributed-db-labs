@@ -1,0 +1,10 @@
+CREATE KEYSPACE IF NOT EXISTS ev_lab2 WITH replication = {'class':'SimpleStrategy','replication_factor':1};
+USE ev_lab2;
+CREATE TABLE IF NOT EXISTS ports_by_station (station_id text, port_id int, connector_type text, status text, charging_power_kw double, elapsed_minutes int, snapshot_at timestamp, PRIMARY KEY ((station_id), port_id));
+CREATE TABLE IF NOT EXISTS sessions_by_station_day (station_id text, day date, started_at timestamp, session_id uuid, port_id int, user_id text, duration_minutes int, power_kw double, energy_kwh double, connector_type text, PRIMARY KEY ((station_id, day), started_at, session_id)) WITH CLUSTERING ORDER BY (started_at DESC, session_id ASC);
+CREATE TABLE IF NOT EXISTS sessions_by_user_day (user_id text, day date, started_at timestamp, session_id uuid, station_id text, port_id int, duration_minutes int, power_kw double, energy_kwh double, PRIMARY KEY ((user_id, day), started_at, session_id)) WITH CLUSTERING ORDER BY (started_at DESC, session_id ASC);
+CREATE TABLE IF NOT EXISTS daily_station_summary (station_id text, day date, session_count int, energy_kwh double, mean_power_kw double, total_minutes int, PRIMARY KEY ((station_id), day)) WITH CLUSTERING ORDER BY (day DESC);
+CREATE TABLE IF NOT EXISTS network_hourly_load (day date, hour int, energy_kwh double, avg_power_kw double, overlapping_sessions int, PRIMARY KEY ((day), hour));
+CREATE TABLE IF NOT EXISTS experiment_100 (run_id text, seq int, user_id text, connector_type text, started_at timestamp, duration_minutes int, power_kw double, PRIMARY KEY ((run_id), seq));
+CREATE TABLE IF NOT EXISTS experiment_1000 (run_id text, seq int, user_id text, connector_type text, started_at timestamp, duration_minutes int, power_kw double, PRIMARY KEY ((run_id), seq));
+CREATE TABLE IF NOT EXISTS experiment_10000 (run_id text, seq int, user_id text, connector_type text, started_at timestamp, duration_minutes int, power_kw double, PRIMARY KEY ((run_id), seq));

@@ -1,0 +1,1 @@
+$ cqlsh 127.0.0.1 9042 -f lab2/schema.cql

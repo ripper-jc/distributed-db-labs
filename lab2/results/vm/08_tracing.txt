@@ -1,0 +1,25 @@
+$ cqlsh 127.0.0.1 9042 -e USE ev_lab2; TRACING ON; SELECT * FROM sessions_by_station_day WHERE station_id='EV001' AND day='2025-09-17' LIMIT 3;
+Now Tracing is enabled
+
+ station_id | day        | started_at                      | session_id                           | connector_type | duration_minutes | energy_kwh | port_id | power_kw | user_id
+------------+------------+---------------------------------+--------------------------------------+----------------+------------------+------------+---------+----------+---------
+      EV001 | 2025-09-17 | 2025-09-17 18:36:00.000000+0000 | 3b01c4b1-caaf-5a06-837e-52620608564f |            CCS |               68 |        170 |       3 |      150 |   U0100
+      EV001 | 2025-09-17 | 2025-09-17 18:19:00.000000+0000 | 8d94e739-d708-577e-b326-811f311c410d |        CHAdeMO |               83 |   69.16667 |       4 |       50 |   U0716
+      EV001 | 2025-09-17 | 2025-09-17 18:14:00.000000+0000 | 8958f311-d34c-56b5-8eee-848ee2fa26e2 |          Type2 |               31 |    3.82333 |       2 |      7.4 |   U0297
+
+(3 rows)
+
+Tracing session: 988aad70-fb1b-11f1-8aaf-7f3ba6cd9279
+
+ activity                                                                                                                           | timestamp                  | source    | source_elapsed | client
+------------------------------------------------------------------------------------------------------------------------------------+----------------------------+-----------+----------------+-----------
+                                                                                                                 Execute CQL3 query | 2026-12-18 19:45:36.712000 | 127.0.0.1 |              0 | 127.0.0.1
+ Parsing SELECT * FROM sessions_by_station_day WHERE station_id='EV001' AND day='2025-09-17' LIMIT 3; [Native-Transport-Requests-8] | 2026-12-18 19:45:36.713000 | 127.0.0.1 |           1413 | 127.0.0.1
+                                                                                  Preparing statement [Native-Transport-Requests-8] | 2026-12-18 19:45:36.713001 | 127.0.0.1 |           1734 | 127.0.0.1
+                                                          Executing single-partition query on sessions_by_station_day [ReadStage-3] | 2026-12-18 19:45:36.714000 | 127.0.0.1 |           2198 | 127.0.0.1
+                                                                                         Acquiring sstable references [ReadStage-3] | 2026-12-18 19:45:36.714001 | 127.0.0.1 |           2275 | 127.0.0.1
+                                            Skipped 0/0 non-slice-intersecting sstables, included 0 due to tombstones [ReadStage-3] | 2026-12-18 19:45:36.714002 | 127.0.0.1 |           2630 | 127.0.0.1
+                                                                            Merged data from memtables and 0 sstables [ReadStage-3] | 2026-12-18 19:45:36.714003 | 127.0.0.1 |           2726 | 127.0.0.1
+                                                                               Read 3 live rows and 0 tombstone cells [ReadStage-3] | 2026-12-18 19:45:36.714004 | 127.0.0.1 |           2776 | 127.0.0.1
+                                                                                                                   Request complete | 2026-12-18 19:45:36.714946 | 127.0.0.1 |           2946 | 127.0.0.1
+

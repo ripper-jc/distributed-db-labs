@@ -1,0 +1,17 @@
+{
+  "experiment_100": {
+    "rows": 100,
+    "write_seconds": 0.013930374999999995,
+    "rows_per_second": 7178.557648304517
+  },
+  "experiment_1000": {
+    "rows": 1000,
+    "write_seconds": 0.091148916,
+    "rows_per_second": 10971.057516471179
+  },
+  "experiment_10000": {
+    "rows": 10000,
+    "write_seconds": 0.922270708,
+    "rows_per_second": 10842.803434238529
+  }
+}
