@@ -1,0 +1,18 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.35, ranksep=0.6, bgcolor="white"];
+  node [shape=plaintext, fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555"];
+  gen [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f4f4f4"><tr><td><b>Генератор (generate.py)</b></td></tr><tr><td align="left">200 станцій × 30 днів × 6 сесій × 30 хв</td></tr><tr><td align="left">= 1 080 000 зразків на схему</td></tr></table>>];
+  wide [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eeeeee"><tr><td bgcolor="#8a8f98"><font color="white"><b>wide</b> (Simple, антипатерн)</font></td></tr><tr><td align="left"><b>PK:</b> (station_id)</td></tr><tr><td align="left"><b>CK:</b> event_time DESC, session_id</td></tr><tr><td align="left">power_kw, duration_min, connector</td></tr><tr><td align="left"><i>200 партицій × 5 400 рядків</i></td></tr></table>>];
+  sess [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf1e3"><tr><td bgcolor="#e08a1e"><font color="white"><b>by_session</b> (Сесійна, рекомендована)</font></td></tr><tr><td align="left"><b>PK:</b> (station_id, session_id)</td></tr><tr><td align="left"><b>CK:</b> event_time DESC</td></tr><tr><td align="left">power_kw, duration_min, connector</td></tr><tr><td align="left"><i>36 000 партицій × 30 рядків</i></td></tr></table>>];
+  day [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e6effc"><tr><td bgcolor="#2a6fdb"><font color="white"><b>by_day</b> (Добова)</font></td></tr><tr><td align="left"><b>PK:</b> (station_id, bucket_date)</td></tr><tr><td align="left"><b>CK:</b> event_time DESC, session_id</td></tr><tr><td align="left">power_kw, duration_min, connector</td></tr><tr><td align="left"><i>6 000 партицій × 180 рядків</i></td></tr></table>>];
+  dir [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fdf1e3"><tr><td><b>session_directory</b></td></tr><tr><td align="left"><b>PK:</b> (station_id, bucket_date)</td></tr><tr><td align="left"><b>CK:</b> session_start DESC, session_id</td></tr></table>>];
+  sum [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e7f5ec"><tr><td><b>daily_summary</b> (агрегати)</td></tr><tr><td align="left"><b>PK:</b> (station_id)  <b>CK:</b> bucket_date DESC</td></tr><tr><td align="left">sessions, samples, sum/mean_power_kw, total_energy_kwh</td></tr></table>>];
+  cat [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4"><tr><td><b>station_catalog</b></td></tr><tr><td align="left"><b>PK:</b> station_id</td></tr><tr><td align="left">status, connector</td></tr></table>>];
+  mv1 [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e7f5ec"><tr><td><b>MV stations_by_status</b></td></tr><tr><td align="left"><b>PK:</b> (status), station_id</td></tr></table>>];
+  mv2 [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e7f5ec"><tr><td><b>MV stations_by_connector</b></td></tr><tr><td align="left"><b>PK:</b> (connector), station_id</td></tr></table>>];
+  gen -> wide; gen -> sess; gen -> day; gen -> sum [label="агрегування"];
+  sess -> dir [dir=back, label="пошук сесій\nза станцією і днем", style=dashed];
+  cat -> mv1 [label="авто-оновлення"]; cat -> mv2;
+  {rank=same; wide; sess; day}
+}

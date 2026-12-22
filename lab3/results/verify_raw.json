@@ -1,0 +1,1 @@
+{"wide": {"rows": 1080000, "partitions": 200, "rows_per_partition": 5400, "sum_power_cents": 9759049438}, "by_session": {"rows": 1080000, "partitions": 36000, "rows_per_partition": 30, "sum_power_cents": 9759049438}, "by_day": {"rows": 1080000, "partitions": 6000, "rows_per_partition": 180, "sum_power_cents": 9759049438}}

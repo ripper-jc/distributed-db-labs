@@ -1,0 +1,19 @@
+digraph T {
+  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.3, ranksep=0.35];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f4f4f4"];
+  edge [fontname="DejaVu Sans", fontsize=9];
+  q1 [label="Скільки рядків на 1 ключ за добу?\n(частота × тривалість)", shape=diamond, fillcolor="#fff6d6"];
+  q2 [label="Дані природно діляться\nна сесії / події?", shape=diamond, fillcolor="#fff6d6"];
+  q3 [label="Запити переважно\n«за діапазоном часу»?", shape=diamond, fillcolor="#fff6d6"];
+  a1 [label="Добовий bucket\n(station_id, date)\n< ~1 запис/с на ключ", fillcolor="#e6effc"];
+  a2 [label="Годинний bucket\n(device_id, hour)\n≈ 1–12 записів/с на ключ", fillcolor="#e6effc"];
+  a3 [label="10-хв / хвилинний bucket\n(device_id, 10min)\n> 12 записів/с на ключ", fillcolor="#e6effc"];
+  a4 [label="Сесійна схема\n(station_id, session_id)\n+ session_directory", fillcolor="#fdf1e3"];
+  a5 [label="+ daily_summary для звітів\n+ MV / окрема таблиця\nдля фільтрів за статусом", fillcolor="#e7f5ec"];
+  bad [label="Simple (device_id) —\nлише для демонстрації:\nпартиція росте без меж", fillcolor="#f8dcdc"];
+  q2 -> a4 [label=" так (EV-зарядки)"]; q2 -> q1 [label=" ні"];
+  a4 -> q3; q3 -> a1 [label=" так"]; q3 -> a5 [label=" ні"];
+  q1 -> a1 [label=" < 100 тис."]; q1 -> a2 [label=" 100 тис. – 1 млн"]; q1 -> a3 [label=" > 1 млн"];
+  a1 -> a5; a2 -> a5;
+  q1 -> bad [style=dotted, label=" без bucket"];
+}

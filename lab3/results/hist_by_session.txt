@@ -1,0 +1,11 @@
+ev_lab3_v7/by_session histograms
+Percentile      Read Latency     Write Latency          SSTables    Partition Size        Cell Count
+                    (micros)          (micros)                             (bytes)                  
+50%                     0.00             50.00              0.00              1331               103
+75%                     0.00             86.00              0.00              1331               103
+95%                     0.00            179.00              0.00              1331               103
+98%                     0.00            215.00              0.00              1331               103
+99%                     0.00            258.00              0.00              1331               103
+Min                     0.00              5.00              0.00               925                87
+Max                     0.00          14237.00              0.00              1331               103
+

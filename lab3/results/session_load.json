@@ -1,0 +1,1 @@
+{"table": "by_session", "ack_batches": 36000, "rows_submitted": 1080000, "seconds": 14.289003958, "rows_per_s": 75582.5950622219, "batch": "UNLOGGED, single partition, 30 samples", "concurrency": 16, "consistency": "ONE"}
