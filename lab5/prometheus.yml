@@ -1,0 +1,26 @@
+# ЛР5 — Prometheus для мережі зарядних станцій EV.
+# Симуляція прискорена: 1 реальна секунда = 1 симульована хвилина, тому збір і перевірка
+# правил частіші за стандартні 15 с.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - 'alerts.yml'
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+  - job_name: 'energy-producer'          # ev_producer.py — симулятор станцій + Kafka producer
+    static_configs:
+      - targets: ['localhost:8000']
+  - job_name: 'energy-consumer'          # ev_consumer.py — Kafka → Cassandra
+    static_configs:
+      - targets: ['localhost:8001']
+  - job_name: 'cassandra'                # cassandra_exporter.py — system_views → Prometheus
+    static_configs:
+      - targets: ['localhost:8002']
+  - job_name: 'kafka'                    # kafka_exporter — lag, offsets, under-replicated
+    static_configs:
+      - targets: ['localhost:9308']

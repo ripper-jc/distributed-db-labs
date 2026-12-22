@@ -1,0 +1,28 @@
+$ curl -s localhost:8000/metrics | grep -E "^ev_(station_state|queue_length|revenue)|^energy_messages" | grep -E "L01|EV001" | head -14
+ev_station_state{location="L01_Хрещатик",state="available",station="EV001",type="level2"} 0.0
+ev_station_state{location="L01_Хрещатик",state="charging",station="EV001",type="level2"} 1.0
+ev_station_state{location="L01_Хрещатик",state="occupied",station="EV001",type="level2"} 0.0
+ev_station_state{location="L01_Хрещатик",state="offline",station="EV001",type="level2"} 0.0
+ev_station_state{location="L01_Хрещатик",state="available",station="EV002",type="level2"} 0.0
+ev_station_state{location="L01_Хрещатик",state="charging",station="EV002",type="level2"} 1.0
+ev_station_state{location="L01_Хрещатик",state="occupied",station="EV002",type="level2"} 0.0
+ev_station_state{location="L01_Хрещатик",state="offline",station="EV002",type="level2"} 0.0
+ev_station_state{location="L01_Хрещатик",state="available",station="EV003",type="dc_fast"} 1.0
+ev_station_state{location="L01_Хрещатик",state="charging",station="EV003",type="dc_fast"} 0.0
+ev_station_state{location="L01_Хрещатик",state="occupied",station="EV003",type="dc_fast"} 0.0
+ev_station_state{location="L01_Хрещатик",state="offline",station="EV003",type="dc_fast"} 0.0
+ev_station_state{location="L01_Хрещатик",state="available",station="EV004",type="dc_fast"} 1.0
+ev_station_state{location="L01_Хрещатик",state="charging",station="EV004",type="dc_fast"} 0.0
+
+$ ./promtool check config prometheus.yml
+Checking prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: prometheus.yml is valid prometheus config file syntax
+
+Checking alerts.yml
+  SUCCESS: 9 rules found
+
+$ ./promtool check rules alerts.yml
+Checking alerts.yml
+  SUCCESS: 9 rules found
+

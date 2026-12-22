@@ -1,0 +1,78 @@
+# ЛР5, варіант 7, підваріант А — правила алертів.
+# Production-версія: реальні тривалості (дані кожні 10 с, scrape 15 с).
+groups:
+- name: ev_utilization
+  interval: 30s
+  rules:
+  # 1. Усі станції локації зайняті понад 10 хвилин
+  - alert: ВсіСтанціїЗайняті
+    expr: min by (location) (ev_station_busy) == 1
+    for: 10m
+    labels: {severity: warning, system: ev}
+    annotations:
+      summary: "Усі станції локації {{ $labels.location }} зайняті"
+      description: "На локації {{ $labels.location }} немає вільної станції понад 10 хв — нові клієнти стають у чергу."
+  # 2. Довга черга: > 2 авто протягом 30 хвилин
+  - alert: ДовгаЧерга
+    expr: ev_queue_length > 2
+    for: 30m
+    labels: {severity: critical, system: ev}
+    annotations:
+      summary: "Довга черга на {{ $labels.location }}"
+      description: "У черзі {{ $value }} авто понад 30 хв — водії починають від'їжджати."
+  # 3. Низька завантаженість: < 30 % за добу (рахується лише після повної доби спостережень)
+  - alert: НизькаЗавантаженість
+    expr: |
+      avg by (location) (avg_over_time(ev_station_busy[1d])) < 0.30
+    for: 1h
+    labels: {severity: info, system: ev}
+    annotations:
+      summary: "Низька завантаженість {{ $labels.location }}"
+      description: "Середня зайнятість станцій за добу {{ $value | humanizePercentage }} (< 30 %)."
+  # 4. Станція offline
+  - alert: СтанціяOffline
+    expr: ev_station_up == 0
+    for: 1m
+    labels: {severity: critical, system: ev}
+    annotations:
+      summary: "Станція {{ $labels.station }} offline"
+      description: "Станція {{ $labels.station }} ({{ $labels.location }}, {{ $labels.type }}) не на зв'язку."
+
+- name: platform
+  interval: 30s
+  rules:
+  - alert: ВідсутністьДаних
+    expr: up{job=~"energy-producer|energy-consumer"} == 0
+    for: 5m
+    labels: {severity: critical, system: monitoring}
+    annotations:
+      summary: "Не відповідає {{ $labels.job }}"
+      description: "Prometheus не може зібрати метрики з {{ $labels.instance }}."
+  - alert: KafkaConsumerLag
+    expr: sum by (consumergroup) (kafka_consumergroup_lag) > 1000
+    for: 5m
+    labels: {severity: warning, system: kafka}
+    annotations:
+      summary: "Великий lag групи {{ $labels.consumergroup }}"
+      description: "Непрочитаних повідомлень: {{ $value }}."
+  - alert: KafkaUnderReplicatedPartitions
+    expr: sum(kafka_topic_partition_under_replicated_partition) > 0
+    for: 5m
+    labels: {severity: critical, system: kafka}
+    annotations:
+      summary: "Є нерепліковані партиції Kafka"
+      description: "Кількість: {{ $value }}."
+  - alert: CassandraWriteLatencyHigh
+    expr: max(cassandra_table_writelatency_ms) > 5
+    for: 5m
+    labels: {severity: warning, system: cassandra}
+    annotations:
+      summary: "Висока затримка запису Cassandra"
+      description: "Середня локальна затримка запису {{ $value }} мс > 5 мс."
+  - alert: CassandraDown
+    expr: cassandra_node_up == 0 or absent(cassandra_node_up)
+    for: 5m
+    labels: {severity: critical, system: cassandra}
+    annotations:
+      summary: "Cassandra недоступна"
+      description: "Експортер не може підключитися до вузла Cassandra."

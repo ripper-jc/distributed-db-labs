@@ -1,0 +1,134 @@
+[
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L01_Хрещатик",
+  "first_sim": "09:34",
+  "firing_sim_min": 4.416666666666667
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L02_Поділ",
+  "first_sim": "08:49",
+  "firing_sim_min": 2.0
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L03_Оболонь",
+  "first_sim": "10:09",
+  "firing_sim_min": 2.0833333333333335
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L04_Лівобережна",
+  "first_sim": "08:39",
+  "firing_sim_min": 0.75
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L05_Позняки",
+  "first_sim": "11:09",
+  "firing_sim_min": 2.0
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L06_Теремки",
+  "first_sim": "17:54",
+  "firing_sim_min": 1.25
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L07_ВДНГ",
+  "first_sim": "17:54",
+  "firing_sim_min": 1.25
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L08_Лук'янівка",
+  "first_sim": "08:59",
+  "firing_sim_min": 0.5
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L09_Шулявка",
+  "first_sim": "09:59",
+  "firing_sim_min": 2.5
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L10_Дарниця",
+  "first_sim": "19:14",
+  "firing_sim_min": 1.9166666666666667
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L11_Троєщина",
+  "first_sim": "09:34",
+  "firing_sim_min": 0.5833333333333334
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L14_Голосіїв",
+  "first_sim": "19:09",
+  "firing_sim_min": 1.3333333333333333
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L15_Бориспіль_траса",
+  "first_sim": "07:59",
+  "firing_sim_min": 3.0
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L16_Житомирська_траса",
+  "first_sim": "17:24",
+  "firing_sim_min": 1.4166666666666667
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L17_Ірпінь",
+  "first_sim": "17:34",
+  "firing_sim_min": 1.5833333333333333
+ },
+ {
+  "alert": "ВсіСтанціїЗайняті",
+  "target": "L18_Бровари",
+  "first_sim": "18:49",
+  "firing_sim_min": 0.75
+ },
+ {
+  "alert": "ДовгаЧерга",
+  "target": "L01_Хрещатик",
+  "first_sim": "18:49",
+  "firing_sim_min": 1.3333333333333333
+ },
+ {
+  "alert": "ДовгаЧерга",
+  "target": "L15_Бориспіль_траса",
+  "first_sim": "19:19",
+  "firing_sim_min": 0.9166666666666666
+ },
+ {
+  "alert": "СтанціяOffline",
+  "target": "L07_ВДНГ",
+  "first_sim": "05:54",
+  "firing_sim_min": 0.3333333333333333
+ },
+ {
+  "alert": "СтанціяOffline",
+  "target": "L09_Шулявка",
+  "first_sim": "10:09",
+  "firing_sim_min": 1.1666666666666667
+ },
+ {
+  "alert": "СтанціяOffline",
+  "target": "L16_Житомирська_траса",
+  "first_sim": "15:09",
+  "firing_sim_min": 0.5833333333333334
+ },
+ {
+  "alert": "СтанціяOffline",
+  "target": "L18_Бровари",
+  "first_sim": "05:14",
+  "firing_sim_min": 0.3333333333333333
+ }
+]

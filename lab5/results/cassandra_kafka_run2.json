@@ -1,0 +1,86 @@
+{
+ "cass_write_ms_max_8m": [
+  [
+   "",
+   0.028
+  ]
+ ],
+ "cass_write_ms_by_table": [
+  [
+   "location_status",
+   0.009
+  ],
+  [
+   "station_telemetry",
+   0.01
+  ]
+ ],
+ "cass_writes_rate_max_8m": [
+  [
+   "",
+   232.16
+  ]
+ ],
+ "cass_load_bytes": [
+  [
+   "",
+   1698693.12
+  ]
+ ],
+ "cass_live": [
+  [
+   "location_status",
+   7696.0
+  ],
+  [
+   "station_telemetry",
+   1595357.0
+  ]
+ ],
+ "cass_partitions": [
+  [
+   "location_status",
+   20.0
+  ],
+  [
+   "station_telemetry",
+   98.0
+  ]
+ ],
+ "kafka_lag_max_8m": [
+  [
+   "",
+   0.0
+  ]
+ ],
+ "kafka_rate_max_8m": [
+  [
+   "",
+   81.68
+  ]
+ ],
+ "client_write_p99_ms": [
+  [
+   "",
+   2.6485
+  ]
+ ],
+ "client_write_p50_ms": [
+  [
+   "",
+   0.6249
+  ]
+ ],
+ "pipeline_p95_s": [
+  [
+   "",
+   0.1546
+  ]
+ ],
+ "consumed_total": [
+  [
+   "",
+   65383.0
+  ]
+ ]
+}

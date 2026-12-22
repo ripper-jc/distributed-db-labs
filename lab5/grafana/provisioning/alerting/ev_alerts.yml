@@ -1,0 +1,27 @@
+# Завдання 6: алерт Grafana (provisioning) — довга черга на будь-якій локації.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: ev-grafana
+    folder: ЛР5
+    interval: 10s
+    rules:
+      - uid: ev-long-queue
+        title: Довга черга (Grafana)
+        condition: C
+        for: 30s          # 30 симульованих хвилин при прискоренні ×60
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prom
+            model: {expr: "max(ev_queue_length)", refId: A, instant: true}
+          - refId: B
+            datasourceUid: __expr__
+            model: {type: reduce, expression: A, reducer: max, refId: B}
+          - refId: C
+            datasourceUid: __expr__
+            model: {type: threshold, expression: B, refId: C, conditions: [{evaluator: {type: gt, params: [2]}}]}
+        labels: {severity: critical}
+        annotations:
+          summary: "Черга на одній з локацій > 2 авто понад 30 хв"
+          __dashboardUid__: ev-lab5
