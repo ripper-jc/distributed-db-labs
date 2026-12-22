@@ -1,0 +1,15 @@
+# Дистрибутиви та дані запущених сервісів (великі, відтворюються)
+tools/
+runtime/
+.venv/
+venv/
+# Скомпільоване та службове
+*.class
+build-java11/
+__pycache__/
+*.pyc
+.DS_Store
+# Локальний стан Kafka Streams (RocksDB)
+lab4/state/
+# Генерується: 25 повторів lab1/data/ev_records.jsonl
+lab1/data/ev_20000.jsonl

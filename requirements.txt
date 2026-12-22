@@ -1,0 +1,10 @@
+# Python-залежності для всіх лабораторних (Python 3.9+)
+cassandra-driver==3.29.3
+kafka-python
+confluent-kafka
+prometheus-client
+avro
+protobuf
+requests
+matplotlib
+playwright   # лише для автоматичних скриншотів (lab5/shot_prom.py)
